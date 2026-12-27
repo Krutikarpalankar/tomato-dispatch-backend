@@ -1,0 +1,61 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  application:
+    name: tomato-dispatch-backend
+  datasource:
+    url: ${DATABASE_URL:jdbc:mysql://localhost:3306/tomato_dispatch?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC}
+    username: ${DB_USERNAME:tomato}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 30
+      minimum-idle: 5
+      connection-timeout: 5000
+      leak-detection-threshold: 10000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        jdbc:
+          batch_size: 50
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 3000ms
+
+springdoc:
+  swagger-ui:
+    path: /docs
+    operations-sorter: method
+  api-docs:
+    path: /openapi.json
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:}
+    ttl-seconds: ${JWT_TTL_SEC:604800}
+  webhook:
+    secret: ${WEBHOOK_SECRET:}
+    tolerance-seconds: ${WEBHOOK_TOLERANCE_SEC:300}
+  eval:
+    enabled: ${ENABLE_EVAL_HOOKS:false}
+  dispatch:
+    offer-ttl-ms: ${OFFER_TTL_MS:30000}
+    rider-offline-after-ms: ${RIDER_OFFLINE_AFTER_MS:60000}
+    max-attempts: ${DISPATCH_MAX_ATTEMPTS:12}
+    radii-km: [3.0, 6.0, 10.0, 15.0]
+  ai:
+    gemini-api-key: ${GEMINI_API_KEY:}
+    gemini-model: ${GEMINI_MODEL:gemini-helium}
+    gemini-base-url: https://generativelanguage.googleapis.com/v1beta/interactions
