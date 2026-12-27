@@ -1,0 +1,6 @@
+{
+  "name": "Tomato Dispatch",
+  "description": "High-concurrency food delivery dispatch backend, realtime rider tracking with ETA, HMAC-signed payment webhooks, async offer retry queue, and Gemini tool-calling customer support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
